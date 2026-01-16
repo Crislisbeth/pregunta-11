@@ -1,0 +1,48 @@
+body {
+    font-family: sans-serif;
+    padding: 20px;
+}
+
+button {
+    padding: 10px 16px;
+    background-color: #0057b8;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button.active {
+    background-color: #003f86;
+}
+
+.card {
+    margin-top: 40px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    background: #fff;
+    /* Estado inicial: invisible y ligeramente desplazado hacia abajo */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.card.visible {
+    /* Estado final: visible y en su posición original */
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Accesibilidad: reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+    button {
+        transition: none;
+    }
+
+    .card {
+        /* En modo reducido, quitamos el desplazamiento y solo dejamos opacidad (o nada) */
+        transform: none;
+        transition: opacity 0.3s ease;
+        /* Transición suave solo de opacidad es aceptable, o ninguna */
+    }
+}
